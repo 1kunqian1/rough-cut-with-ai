@@ -1,0 +1,67 @@
+{
+  "skill_name": "rough-cut-to-fcp-timeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "rough cut my clips in ~/Videos/ai-tips/raw clips, the script is ~/Videos/ai-tips/script.md",
+      "expected_output": "Runs check_setup.py, transcribes once with transcribe_pieces.py, sorts the clips into chapter folders inside the clips folder with the latest take kept and earlier takes marked _abandon❌, writes the sorting report, then goes straight on: keep.json, cut_plan.py, content check, speed, .fcpxml in a timeline/ folder next to the clips, file and sync checks, import into Final Cut Pro, final report.",
+      "files": [],
+      "assertions": [
+        "Runs check_setup.py before anything else",
+        "Transcribes the clips only once (transcribe_pieces.py), not again for cutting",
+        "Never deletes or re-encodes a raw clip; abandoned clips are only renamed",
+        "Keeps the latest take of each line even when an earlier take is complete",
+        "Does not stop for confirmation between sorting and the timeline",
+        "Delivers a .fcpxml timeline, not a rendered video",
+        "Reports CONTENT PASS, file PASS, SOUND PASS and PICTURE PASS (or what failed and what was fixed)",
+        "Ends by asking whether to delete the abandoned clips, without deleting them"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I re-recorded only the last sentence of paragraph 3 because I stumbled, but there was no pause before it in the first take. make sure it isn't in there twice",
+      "expected_output": "Finds the kept piece that still contains the old version of the sentence, sets an end_window in keep.json from the word timestamps in pieces.json, re-runs cut_plan.py, checks the cut list says 'quiet' at that cut and that check_content.py does not report the sentence twice, and lists the segment under 'listen to these first'.",
+      "files": [],
+      "assertions": [
+        "Uses end_window (or start_window) in keep.json, taken from word timestamps",
+        "Checks the level at the cut in cutlist.md (quiet vs CUTS THROUGH SOUND)",
+        "Confirms with check_content.py that the sentence is heard only once",
+        "Tells the user to listen to that segment first"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "the timeline feels too fast. can you make it calmer, no extra speed-up on top?",
+      "expected_output": "Re-runs clip_speed_plan.py with the overall speed-up set to 1 (keeping the 4.6 pace step), writes a new timeline version (_v2) instead of overwriting, re-runs check_fcpxml.py and proof.py, imports the new version and reports the new speed range.",
+      "files": [],
+      "assertions": [
+        "Changes only the sixth argument of clip_speed_plan.py (overall speed-up) to 1",
+        "Does not redo sorting or the cut plan",
+        "Writes a new version number and never overwrites the old .fcpxml",
+        "Re-runs the file check and the sync check"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I don't have any footage yet, can I test whether this works on my mac?",
+      "expected_output": "Runs check_setup.py and selftest.py, explains the result, and says which three steps the self-test doesn't cover (the ones that call OpenAI). Offers --keep so the user can import the test timeline into Final Cut Pro.",
+      "files": [],
+      "assertions": [
+        "Runs check_setup.py and selftest.py",
+        "Does not need or send any API key for the self-test",
+        "Explains what the self-test does not cover"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "here's my german talking head recording, rough cut it: ~/Desktop/clips, script ~/Desktop/skript.md",
+      "expected_output": "Transcribes with language de, and because the syllable counter is English-only, passes 0 as the target rate (overall 1.15 still applied) and tells the user the pace evening step was skipped.",
+      "files": [],
+      "assertions": [
+        "Passes the language code de to transcribe_pieces.py and check_content.py",
+        "Passes 0 as the target rate to clip_speed_plan.py",
+        "Tells the user the pace step was skipped and why"
+      ]
+    }
+  ]
+}

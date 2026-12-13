@@ -1,0 +1,22 @@
+[
+  {
+    "clip": "/Users/you/Videos/my-video/raw clips/01_Hook/01_Hook_There-are-tons-of-AI-tools_2026-11-27_12-33-05.mp4",
+    "pieces": [2],
+    "note": "There are tons of AI tools that can rough cut your talking-head videos now."
+  },
+  {
+    "clip": "/Users/you/Videos/my-video/raw clips/01_Hook/01_Hook_But-lets-be-honest_2026-11-27_12-38-20.mp4",
+    "pieces": [0, 1, 2],
+    "note": "But let's be honest ... checking it again and again, right?"
+  },
+  {
+    "clip": "/Users/you/Videos/my-video/raw clips/02_Video or Timeline/02_Video-or-Timeline_Dont-let-the-AI-hand-you-a-rendered-video_2026-11-27_12-07-52.mp4",
+    "pieces": [4, 5, 6],
+    "end_window": [22.107, 23.027],
+    "note": "Special case: the paragraph's last sentence was re-recorded later, but the old version runs straight on from the sentence before it. Cut at the quietest point between these two word timestamps."
+  },
+  {
+    "clip": "/Users/you/Videos/my-video/raw clips/02_Video or Timeline/02_Video-or-Timeline_I-use-Final-Cut-Pro-check-this-out_2026-11-27_12-19-09.mp4",
+    "pieces": [1, 2]
+  }
+]
